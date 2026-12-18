@@ -1,8 +1,8 @@
-# IaC AI Toolkit
+# 🧰 IaC AI Toolkit
 
 PowerShell 7.6 LTS commands for maintaining project instructions, agent skills and VS Code settings in Infrastructure as Code repositories. The module works from a local catalog. It does not authenticate to providers, start MCP servers or deploy infrastructure.
 
-## Quick start
+## 🚀 Quick start
 
 From the repository root, choose a project directory you control. Review the preview before applying changes.
 
@@ -26,7 +26,7 @@ On Linux, set `$project` to a local filesystem path. The compatibility wrapper a
 ./Initialize-IacProject.ps1 @options -Detect -WhatIf
 ```
 
-## Manage a project
+## 🛠️ Manage a project
 
 ```powershell
 Get-IacDetectedStack -ProjectRoot $project
@@ -47,7 +47,7 @@ Inspect `Conflicts` for files the toolkit left alone. Local edits, including JSO
 
 Keep `.iac-ai-toolkit/` out of version control. State contains selections, paths and hashes. A protected per-user digest checks ownership. When migrating version 1 state, moving a checkout or losing the digest, only exact generated matches qualify for adoption. Back up incomplete legacy state separately and reinitialize with known selections if it lacks stack or provider data.
 
-## Recovery
+## ♻️ Recovery
 
 Changes return a `BackupId`. No-op operations create no backups. Use the ID from the change to undo. Restoring the first initialization can remove its generated files.
 
@@ -67,7 +67,7 @@ Join-Path ([Environment]::GetFolderPath('LocalApplicationData', 'DoNotVerify')) 
 
 Keep the ownership digest and pending recovery records. Remove completed backup directories manually only after confirming they are no longer needed. Use a local filesystem and avoid other writers during updates.
 
-## Providers and catalogs
+## 🔌 Providers and catalogs
 
 | Provider      | Instruction files                          | Skill roots    |
 | ------------- | ------------------------------------------ | -------------- |
