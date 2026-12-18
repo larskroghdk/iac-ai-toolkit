@@ -1,0 +1,966 @@
+<?xml version="1.0" encoding="utf-8"?>
+<helpItems xmlns="http://msh" schema="maml"
+    xmlns:command="http://schemas.microsoft.com/maml/dev/command/2004/10"
+    xmlns:maml="http://schemas.microsoft.com/maml/2004/10"
+    xmlns:dev="http://schemas.microsoft.com/maml/dev/2004/10">
+  <command:command>
+    <command:details>
+      <command:name>Get-IacAIToolingReport</command:name>
+      <command:verb>Get</command:verb>
+      <command:noun>IacAIToolingReport</command:noun>
+      <maml:description><maml:para>Return project selections, ownership and drift.</maml:para></maml:description>
+    </command:details>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Get-IacAIToolingReport</maml:name>
+        <command:parameter required="true" position="0" variableLength="false" pipelineInput="false">
+          <maml:name>Path</maml:name>
+          <command:parameterValue required="true">String</command:parameterValue>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter required="true" position="0" variableLength="false" pipelineInput="false">
+        <maml:name>Path</maml:name>
+        <maml:description>
+          <maml:para>Filesystem path of the project directory.</maml:para>
+        </maml:description>
+        <command:parameterValue required="true">String</command:parameterValue>
+        <dev:type><maml:name>String</maml:name></dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:examples>
+      <command:example>
+        <maml:title>Example 1</maml:title>
+        <dev:code>Get-IacAIToolingReport -Path .</dev:code>
+      </command:example>
+    </command:examples>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Get-IacDetectedStack</command:name>
+      <command:verb>Get</command:verb>
+      <command:noun>IacDetectedStack</command:noun>
+      <maml:description><maml:para>Find technology evidence without running project code.</maml:para></maml:description>
+    </command:details>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Get-IacDetectedStack</maml:name>
+        <command:parameter required="true" position="0" variableLength="false" pipelineInput="false">
+          <maml:name>ProjectRoot</maml:name>
+          <command:parameterValue required="true">String</command:parameterValue>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter required="true" position="0" variableLength="false" pipelineInput="false">
+        <maml:name>ProjectRoot</maml:name>
+        <maml:description>
+          <maml:para>Existing directory to scan for project files.</maml:para>
+        </maml:description>
+        <command:parameterValue required="true">String</command:parameterValue>
+        <dev:type><maml:name>String</maml:name></dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:examples>
+      <command:example>
+        <maml:title>Example 1</maml:title>
+        <dev:code>Get-IacDetectedStack -ProjectRoot .</dev:code>
+      </command:example>
+    </command:examples>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Get-IacMcpServer</command:name>
+      <command:verb>Get</command:verb>
+      <command:noun>IacMcpServer</command:noun>
+      <maml:description><maml:para>Read MCP servers from the bundled catalog.</maml:para></maml:description>
+    </command:details>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Get-IacMcpServer</maml:name>
+        <command:parameter required="false" position="0" variableLength="false" pipelineInput="false">
+          <maml:name>Name</maml:name>
+          <command:parameterValue required="true">String</command:parameterValue>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter required="false" position="0" variableLength="false" pipelineInput="false">
+        <maml:name>Name</maml:name>
+        <maml:description>
+          <maml:para>Catalog identifier of the requested entry.</maml:para>
+        </maml:description>
+        <command:parameterValue required="true">String</command:parameterValue>
+        <dev:type><maml:name>String</maml:name></dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:examples>
+      <command:example>
+        <maml:title>Example 1</maml:title>
+        <dev:code>Get-IacMcpServer -Name github</dev:code>
+      </command:example>
+    </command:examples>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Get-IacModelRecommendation</command:name>
+      <command:verb>Get</command:verb>
+      <command:noun>IacModelRecommendation</command:noun>
+      <maml:description><maml:para>Read a unique recommendation from an optional local model manifest.</maml:para></maml:description>
+    </command:details>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Get-IacModelRecommendation</maml:name>
+        <command:parameter required="true" position="0" variableLength="false" pipelineInput="false">
+          <maml:name>TaskClass</maml:name>
+          <command:parameterValue required="true">String</command:parameterValue>
+        </command:parameter>
+        <command:parameter required="false" position="1" variableLength="false" pipelineInput="false">
+          <maml:name>Provider</maml:name>
+          <command:parameterValue required="true">String</command:parameterValue>
+        </command:parameter>
+        <command:parameter required="false" position="2" variableLength="false" pipelineInput="false">
+          <maml:name>ManifestPath</maml:name>
+          <command:parameterValue required="true">String</command:parameterValue>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter required="true" position="0" variableLength="false" pipelineInput="false">
+        <maml:name>TaskClass</maml:name>
+        <maml:description>
+          <maml:para>Type of task to look up in the model manifest.</maml:para>
+        </maml:description>
+        <command:parameterValue required="true">String</command:parameterValue>
+        <dev:type><maml:name>String</maml:name></dev:type>
+      </command:parameter>
+      <command:parameter required="false" position="1" variableLength="false" pipelineInput="false">
+        <maml:name>Provider</maml:name>
+        <maml:description>
+          <maml:para>AI provider selection for the requested operation.</maml:para>
+        </maml:description>
+        <command:parameterValue required="true">String</command:parameterValue>
+        <dev:type><maml:name>String</maml:name></dev:type>
+      </command:parameter>
+      <command:parameter required="false" position="2" variableLength="false" pipelineInput="false">
+        <maml:name>ManifestPath</maml:name>
+        <maml:description>
+          <maml:para>Optional path to a local JSON manifest with a recommendations array.</maml:para>
+        </maml:description>
+        <command:parameterValue required="true">String</command:parameterValue>
+        <dev:type><maml:name>String</maml:name></dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:examples>
+      <command:example>
+        <maml:title>Example 1</maml:title>
+        <dev:code>Get-IacModelRecommendation -TaskClass CodeReview</dev:code>
+      </command:example>
+    </command:examples>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Get-IacProfile</command:name>
+      <command:verb>Get</command:verb>
+      <command:noun>IacProfile</command:noun>
+      <maml:description><maml:para>Read profiles from the bundled catalog.</maml:para></maml:description>
+    </command:details>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Get-IacProfile</maml:name>
+        <command:parameter required="false" position="0" variableLength="false" pipelineInput="false">
+          <maml:name>Name</maml:name>
+          <command:parameterValue required="true">String</command:parameterValue>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter required="false" position="0" variableLength="false" pipelineInput="false">
+        <maml:name>Name</maml:name>
+        <maml:description>
+          <maml:para>Catalog identifier of the requested entry.</maml:para>
+        </maml:description>
+        <command:parameterValue required="true">String</command:parameterValue>
+        <dev:type><maml:name>String</maml:name></dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:examples>
+      <command:example>
+        <maml:title>Example 1</maml:title>
+        <dev:code>Get-IacProfile -Name Azure</dev:code>
+      </command:example>
+    </command:examples>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Get-IacProvider</command:name>
+      <command:verb>Get</command:verb>
+      <command:noun>IacProvider</command:noun>
+      <maml:description><maml:para>Read providers from the bundled catalog.</maml:para></maml:description>
+    </command:details>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Get-IacProvider</maml:name>
+        <command:parameter required="false" position="0" variableLength="false" pipelineInput="false">
+          <maml:name>Name</maml:name>
+          <command:parameterValue required="true">String</command:parameterValue>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter required="false" position="0" variableLength="false" pipelineInput="false">
+        <maml:name>Name</maml:name>
+        <maml:description>
+          <maml:para>Catalog identifier of the requested entry.</maml:para>
+        </maml:description>
+        <command:parameterValue required="true">String</command:parameterValue>
+        <dev:type><maml:name>String</maml:name></dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:examples>
+      <command:example>
+        <maml:title>Example 1</maml:title>
+        <dev:code>Get-IacProvider -Name ClaudeCode</dev:code>
+      </command:example>
+    </command:examples>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Get-IacSkill</command:name>
+      <command:verb>Get</command:verb>
+      <command:noun>IacSkill</command:noun>
+      <maml:description><maml:para>Read skills from the bundled catalog.</maml:para></maml:description>
+    </command:details>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Get-IacSkill</maml:name>
+        <command:parameter required="false" position="0" variableLength="false" pipelineInput="false">
+          <maml:name>Name</maml:name>
+          <command:parameterValue required="true">String</command:parameterValue>
+        </command:parameter>
+        <command:parameter required="false" position="1" variableLength="true" pipelineInput="false">
+          <maml:name>Stack</maml:name>
+          <command:parameterValue required="true">String[]</command:parameterValue>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter required="false" position="0" variableLength="false" pipelineInput="false">
+        <maml:name>Name</maml:name>
+        <maml:description>
+          <maml:para>Catalog identifier of the requested entry.</maml:para>
+        </maml:description>
+        <command:parameterValue required="true">String</command:parameterValue>
+        <dev:type><maml:name>String</maml:name></dev:type>
+      </command:parameter>
+      <command:parameter required="false" position="1" variableLength="true" pipelineInput="false">
+        <maml:name>Stack</maml:name>
+        <maml:description>
+          <maml:para>Technology selections used to choose relevant skills.</maml:para>
+        </maml:description>
+        <command:parameterValue required="true">String[]</command:parameterValue>
+        <dev:type><maml:name>String[]</maml:name></dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:examples>
+      <command:example>
+        <maml:title>Example 1</maml:title>
+        <dev:code>Get-IacSkill -Name testing</dev:code>
+      </command:example>
+    </command:examples>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Initialize-IacProject</command:name>
+      <command:verb>Initialize</command:verb>
+      <command:noun>IacProject</command:noun>
+      <maml:description><maml:para>Generate project instructions, skills and editor settings.</maml:para></maml:description>
+    </command:details>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Initialize-IacProject</maml:name>
+        <command:parameter required="true" position="0" variableLength="false" pipelineInput="false">
+          <maml:name>Path</maml:name>
+          <command:parameterValue required="true">String</command:parameterValue>
+        </command:parameter>
+        <command:parameter required="false" position="named" variableLength="true" pipelineInput="false">
+          <maml:name>Stack</maml:name>
+          <command:parameterValue required="true">String[]</command:parameterValue>
+        </command:parameter>
+        <command:parameter required="false" position="named" variableLength="false" pipelineInput="false">
+          <maml:name>MergeMode</maml:name>
+          <command:parameterValue required="true">String</command:parameterValue>
+        </command:parameter>
+        <command:parameter required="false" position="named" variableLength="false" pipelineInput="false">
+          <maml:name>Force</maml:name>
+        </command:parameter>
+        <command:parameter required="false" position="named" variableLength="false" pipelineInput="false">
+          <maml:name>Detect</maml:name>
+        </command:parameter>
+        <command:parameter required="false" position="named" variableLength="true" pipelineInput="false">
+          <maml:name>Provider</maml:name>
+          <command:parameterValue required="true">String[]</command:parameterValue>
+        </command:parameter>
+        <command:parameter required="false" position="named" variableLength="false" pipelineInput="false">
+          <maml:name>WhatIf</maml:name>
+        </command:parameter>
+        <command:parameter required="false" position="named" variableLength="false" pipelineInput="false">
+          <maml:name>Confirm</maml:name>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter required="true" position="0" variableLength="false" pipelineInput="false">
+        <maml:name>Path</maml:name>
+        <maml:description>
+          <maml:para>Filesystem path of the project directory.</maml:para>
+        </maml:description>
+        <command:parameterValue required="true">String</command:parameterValue>
+        <dev:type><maml:name>String</maml:name></dev:type>
+      </command:parameter>
+      <command:parameter required="false" position="named" variableLength="true" pipelineInput="false">
+        <maml:name>Stack</maml:name>
+        <maml:description>
+          <maml:para>Technology selections used to choose relevant skills.</maml:para>
+        </maml:description>
+        <command:parameterValue required="true">String[]</command:parameterValue>
+        <dev:type><maml:name>String[]</maml:name></dev:type>
+      </command:parameter>
+      <command:parameter required="false" position="named" variableLength="false" pipelineInput="false">
+        <maml:name>MergeMode</maml:name>
+        <maml:description>
+          <maml:para>Choose how existing files are handled. Preserve keeps current content. ReplaceManaged refreshes unchanged owned files.</maml:para>
+        </maml:description>
+        <command:parameterValue required="true">String</command:parameterValue>
+        <dev:type><maml:name>String</maml:name></dev:type>
+      </command:parameter>
+      <command:parameter required="false" position="named" variableLength="false" pipelineInput="false">
+        <maml:name>Force</maml:name>
+        <maml:description>
+          <maml:para>Replace targeted files, including unowned and edited content. Preview the changes first.</maml:para>
+        </maml:description>
+        <dev:type><maml:name>SwitchParameter</maml:name></dev:type>
+      </command:parameter>
+      <command:parameter required="false" position="named" variableLength="false" pipelineInput="false">
+        <maml:name>Detect</maml:name>
+        <maml:description>
+          <maml:para>Include additional technologies identified from project paths.</maml:para>
+        </maml:description>
+        <dev:type><maml:name>SwitchParameter</maml:name></dev:type>
+      </command:parameter>
+      <command:parameter required="false" position="named" variableLength="true" pipelineInput="false">
+        <maml:name>Provider</maml:name>
+        <maml:description>
+          <maml:para>AI provider selection for the requested operation.</maml:para>
+        </maml:description>
+        <command:parameterValue required="true">String[]</command:parameterValue>
+        <dev:type><maml:name>String[]</maml:name></dev:type>
+      </command:parameter>
+      <command:parameter required="false" position="named" variableLength="false" pipelineInput="false">
+        <maml:name>WhatIf</maml:name>
+        <maml:description>
+          <maml:para>Preview the operation without changing files.</maml:para>
+        </maml:description>
+        <dev:type><maml:name>SwitchParameter</maml:name></dev:type>
+      </command:parameter>
+      <command:parameter required="false" position="named" variableLength="false" pipelineInput="false">
+        <maml:name>Confirm</maml:name>
+        <maml:description>
+          <maml:para>Ask for confirmation before committing changes.</maml:para>
+        </maml:description>
+        <dev:type><maml:name>SwitchParameter</maml:name></dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:examples>
+      <command:example>
+        <maml:title>Example 1</maml:title>
+        <dev:code>Initialize-IacProject -Path . -Stack Terraform -WhatIf</dev:code>
+      </command:example>
+    </command:examples>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Install-IacMcpServer</command:name>
+      <command:verb>Install</command:verb>
+      <command:noun>IacMcpServer</command:noun>
+      <maml:description><maml:para>Save local server selections without installing or starting servers.</maml:para></maml:description>
+    </command:details>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Install-IacMcpServer</maml:name>
+        <command:parameter required="true" position="0" variableLength="false" pipelineInput="false">
+          <maml:name>Path</maml:name>
+          <command:parameterValue required="true">String</command:parameterValue>
+        </command:parameter>
+        <command:parameter required="true" position="named" variableLength="true" pipelineInput="false">
+          <maml:name>Name</maml:name>
+          <command:parameterValue required="true">String[]</command:parameterValue>
+        </command:parameter>
+        <command:parameter required="false" position="named" variableLength="true" pipelineInput="false">
+          <maml:name>Provider</maml:name>
+          <command:parameterValue required="true">String[]</command:parameterValue>
+        </command:parameter>
+        <command:parameter required="false" position="named" variableLength="false" pipelineInput="false">
+          <maml:name>AllowWriteAccess</maml:name>
+        </command:parameter>
+        <command:parameter required="false" position="named" variableLength="false" pipelineInput="false">
+          <maml:name>WhatIf</maml:name>
+        </command:parameter>
+        <command:parameter required="false" position="named" variableLength="false" pipelineInput="false">
+          <maml:name>Confirm</maml:name>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter required="true" position="0" variableLength="false" pipelineInput="false">
+        <maml:name>Path</maml:name>
+        <maml:description>
+          <maml:para>Filesystem path of the project directory.</maml:para>
+        </maml:description>
+        <command:parameterValue required="true">String</command:parameterValue>
+        <dev:type><maml:name>String</maml:name></dev:type>
+      </command:parameter>
+      <command:parameter required="true" position="named" variableLength="true" pipelineInput="false">
+        <maml:name>Name</maml:name>
+        <maml:description>
+          <maml:para>Catalog identifier of the requested entry.</maml:para>
+        </maml:description>
+        <command:parameterValue required="true">String[]</command:parameterValue>
+        <dev:type><maml:name>String[]</maml:name></dev:type>
+      </command:parameter>
+      <command:parameter required="false" position="named" variableLength="true" pipelineInput="false">
+        <maml:name>Provider</maml:name>
+        <maml:description>
+          <maml:para>AI provider selection for the requested operation.</maml:para>
+        </maml:description>
+        <command:parameterValue required="true">String[]</command:parameterValue>
+        <dev:type><maml:name>String[]</maml:name></dev:type>
+      </command:parameter>
+      <command:parameter required="false" position="named" variableLength="false" pipelineInput="false">
+        <maml:name>AllowWriteAccess</maml:name>
+        <maml:description>
+          <maml:para>Allow local selection of a write-capable MCP server.</maml:para>
+        </maml:description>
+        <dev:type><maml:name>SwitchParameter</maml:name></dev:type>
+      </command:parameter>
+      <command:parameter required="false" position="named" variableLength="false" pipelineInput="false">
+        <maml:name>WhatIf</maml:name>
+        <maml:description>
+          <maml:para>Preview the operation without changing files.</maml:para>
+        </maml:description>
+        <dev:type><maml:name>SwitchParameter</maml:name></dev:type>
+      </command:parameter>
+      <command:parameter required="false" position="named" variableLength="false" pipelineInput="false">
+        <maml:name>Confirm</maml:name>
+        <maml:description>
+          <maml:para>Ask for confirmation before committing changes.</maml:para>
+        </maml:description>
+        <dev:type><maml:name>SwitchParameter</maml:name></dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:examples>
+      <command:example>
+        <maml:title>Example 1</maml:title>
+        <dev:code>Install-IacMcpServer -Path . -Name microsoft-learn -WhatIf</dev:code>
+      </command:example>
+    </command:examples>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Install-IacSkill</command:name>
+      <command:verb>Install</command:verb>
+      <command:noun>IacSkill</command:noun>
+      <maml:description><maml:para>Install selected skills and required dependencies.</maml:para></maml:description>
+    </command:details>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Install-IacSkill</maml:name>
+        <command:parameter required="true" position="0" variableLength="false" pipelineInput="false">
+          <maml:name>Path</maml:name>
+          <command:parameterValue required="true">String</command:parameterValue>
+        </command:parameter>
+        <command:parameter required="true" position="named" variableLength="true" pipelineInput="false">
+          <maml:name>Name</maml:name>
+          <command:parameterValue required="true">String[]</command:parameterValue>
+        </command:parameter>
+        <command:parameter required="false" position="named" variableLength="false" pipelineInput="false">
+          <maml:name>WhatIf</maml:name>
+        </command:parameter>
+        <command:parameter required="false" position="named" variableLength="false" pipelineInput="false">
+          <maml:name>Confirm</maml:name>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter required="true" position="0" variableLength="false" pipelineInput="false">
+        <maml:name>Path</maml:name>
+        <maml:description>
+          <maml:para>Filesystem path of the project directory.</maml:para>
+        </maml:description>
+        <command:parameterValue required="true">String</command:parameterValue>
+        <dev:type><maml:name>String</maml:name></dev:type>
+      </command:parameter>
+      <command:parameter required="true" position="named" variableLength="true" pipelineInput="false">
+        <maml:name>Name</maml:name>
+        <maml:description>
+          <maml:para>Catalog identifier of the requested entry.</maml:para>
+        </maml:description>
+        <command:parameterValue required="true">String[]</command:parameterValue>
+        <dev:type><maml:name>String[]</maml:name></dev:type>
+      </command:parameter>
+      <command:parameter required="false" position="named" variableLength="false" pipelineInput="false">
+        <maml:name>WhatIf</maml:name>
+        <maml:description>
+          <maml:para>Preview the operation without changing files.</maml:para>
+        </maml:description>
+        <dev:type><maml:name>SwitchParameter</maml:name></dev:type>
+      </command:parameter>
+      <command:parameter required="false" position="named" variableLength="false" pipelineInput="false">
+        <maml:name>Confirm</maml:name>
+        <maml:description>
+          <maml:para>Ask for confirmation before committing changes.</maml:para>
+        </maml:description>
+        <dev:type><maml:name>SwitchParameter</maml:name></dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:examples>
+      <command:example>
+        <maml:title>Example 1</maml:title>
+        <dev:code>Install-IacSkill -Path . -Name testing -WhatIf</dev:code>
+      </command:example>
+    </command:examples>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Remove-IacSkill</command:name>
+      <command:verb>Remove</command:verb>
+      <command:noun>IacSkill</command:noun>
+      <maml:description><maml:para>Remove unchanged owned skill files and preserve neighboring files.</maml:para></maml:description>
+    </command:details>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Remove-IacSkill</maml:name>
+        <command:parameter required="true" position="0" variableLength="false" pipelineInput="false">
+          <maml:name>Path</maml:name>
+          <command:parameterValue required="true">String</command:parameterValue>
+        </command:parameter>
+        <command:parameter required="true" position="named" variableLength="true" pipelineInput="false">
+          <maml:name>Name</maml:name>
+          <command:parameterValue required="true">String[]</command:parameterValue>
+        </command:parameter>
+        <command:parameter required="false" position="named" variableLength="false" pipelineInput="false">
+          <maml:name>WhatIf</maml:name>
+        </command:parameter>
+        <command:parameter required="false" position="named" variableLength="false" pipelineInput="false">
+          <maml:name>Confirm</maml:name>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter required="true" position="0" variableLength="false" pipelineInput="false">
+        <maml:name>Path</maml:name>
+        <maml:description>
+          <maml:para>Filesystem path of the project directory.</maml:para>
+        </maml:description>
+        <command:parameterValue required="true">String</command:parameterValue>
+        <dev:type><maml:name>String</maml:name></dev:type>
+      </command:parameter>
+      <command:parameter required="true" position="named" variableLength="true" pipelineInput="false">
+        <maml:name>Name</maml:name>
+        <maml:description>
+          <maml:para>Catalog identifier of the requested entry.</maml:para>
+        </maml:description>
+        <command:parameterValue required="true">String[]</command:parameterValue>
+        <dev:type><maml:name>String[]</maml:name></dev:type>
+      </command:parameter>
+      <command:parameter required="false" position="named" variableLength="false" pipelineInput="false">
+        <maml:name>WhatIf</maml:name>
+        <maml:description>
+          <maml:para>Preview the operation without changing files.</maml:para>
+        </maml:description>
+        <dev:type><maml:name>SwitchParameter</maml:name></dev:type>
+      </command:parameter>
+      <command:parameter required="false" position="named" variableLength="false" pipelineInput="false">
+        <maml:name>Confirm</maml:name>
+        <maml:description>
+          <maml:para>Ask for confirmation before committing changes.</maml:para>
+        </maml:description>
+        <dev:type><maml:name>SwitchParameter</maml:name></dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:examples>
+      <command:example>
+        <maml:title>Example 1</maml:title>
+        <dev:code>Remove-IacSkill -Path . -Name testing -WhatIf</dev:code>
+      </command:example>
+    </command:examples>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Restore-IacAITooling</command:name>
+      <command:verb>Restore</command:verb>
+      <command:noun>IacAITooling</command:noun>
+      <maml:description><maml:para>Undo a completed change or recover an explicitly selected interrupted operation.</maml:para></maml:description>
+    </command:details>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Restore-IacAITooling</maml:name>
+        <command:parameter required="true" position="0" variableLength="false" pipelineInput="false">
+          <maml:name>Path</maml:name>
+          <command:parameterValue required="true">String</command:parameterValue>
+        </command:parameter>
+        <command:parameter required="false" position="named" variableLength="false" pipelineInput="false">
+          <maml:name>BackupId</maml:name>
+          <command:parameterValue required="true">String</command:parameterValue>
+        </command:parameter>
+        <command:parameter required="false" position="named" variableLength="false" pipelineInput="false">
+          <maml:name>WhatIf</maml:name>
+        </command:parameter>
+        <command:parameter required="false" position="named" variableLength="false" pipelineInput="false">
+          <maml:name>Confirm</maml:name>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter required="true" position="0" variableLength="false" pipelineInput="false">
+        <maml:name>Path</maml:name>
+        <maml:description>
+          <maml:para>Filesystem path of the project directory.</maml:para>
+        </maml:description>
+        <command:parameterValue required="true">String</command:parameterValue>
+        <dev:type><maml:name>String</maml:name></dev:type>
+      </command:parameter>
+      <command:parameter required="false" position="named" variableLength="false" pipelineInput="false">
+        <maml:name>BackupId</maml:name>
+        <maml:description>
+          <maml:para>A 32-character backup identifier. Omit to use the latest completed backup.</maml:para>
+        </maml:description>
+        <command:parameterValue required="true">String</command:parameterValue>
+        <dev:type><maml:name>String</maml:name></dev:type>
+      </command:parameter>
+      <command:parameter required="false" position="named" variableLength="false" pipelineInput="false">
+        <maml:name>WhatIf</maml:name>
+        <maml:description>
+          <maml:para>Preview the operation without changing files.</maml:para>
+        </maml:description>
+        <dev:type><maml:name>SwitchParameter</maml:name></dev:type>
+      </command:parameter>
+      <command:parameter required="false" position="named" variableLength="false" pipelineInput="false">
+        <maml:name>Confirm</maml:name>
+        <maml:description>
+          <maml:para>Ask for confirmation before committing changes.</maml:para>
+        </maml:description>
+        <dev:type><maml:name>SwitchParameter</maml:name></dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:examples>
+      <command:example>
+        <maml:title>Example 1</maml:title>
+        <dev:code>Restore-IacAITooling -Path . -WhatIf</dev:code>
+      </command:example>
+    </command:examples>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Sync-IacAITooling</command:name>
+      <command:verb>Sync</command:verb>
+      <command:noun>IacAITooling</command:noun>
+      <maml:description><maml:para>Rebuild missing files from saved project selections.</maml:para></maml:description>
+    </command:details>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Sync-IacAITooling</maml:name>
+        <command:parameter required="true" position="0" variableLength="false" pipelineInput="false">
+          <maml:name>Path</maml:name>
+          <command:parameterValue required="true">String</command:parameterValue>
+        </command:parameter>
+        <command:parameter required="false" position="named" variableLength="false" pipelineInput="false">
+          <maml:name>MergeMode</maml:name>
+          <command:parameterValue required="true">String</command:parameterValue>
+        </command:parameter>
+        <command:parameter required="false" position="named" variableLength="false" pipelineInput="false">
+          <maml:name>Detect</maml:name>
+        </command:parameter>
+        <command:parameter required="false" position="named" variableLength="false" pipelineInput="false">
+          <maml:name>WhatIf</maml:name>
+        </command:parameter>
+        <command:parameter required="false" position="named" variableLength="false" pipelineInput="false">
+          <maml:name>Confirm</maml:name>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter required="true" position="0" variableLength="false" pipelineInput="false">
+        <maml:name>Path</maml:name>
+        <maml:description>
+          <maml:para>Filesystem path of the project directory.</maml:para>
+        </maml:description>
+        <command:parameterValue required="true">String</command:parameterValue>
+        <dev:type><maml:name>String</maml:name></dev:type>
+      </command:parameter>
+      <command:parameter required="false" position="named" variableLength="false" pipelineInput="false">
+        <maml:name>MergeMode</maml:name>
+        <maml:description>
+          <maml:para>Choose how existing files are handled. Preserve keeps current content. ReplaceManaged refreshes unchanged owned files.</maml:para>
+        </maml:description>
+        <command:parameterValue required="true">String</command:parameterValue>
+        <dev:type><maml:name>String</maml:name></dev:type>
+      </command:parameter>
+      <command:parameter required="false" position="named" variableLength="false" pipelineInput="false">
+        <maml:name>Detect</maml:name>
+        <maml:description>
+          <maml:para>Include additional technologies identified from project paths.</maml:para>
+        </maml:description>
+        <dev:type><maml:name>SwitchParameter</maml:name></dev:type>
+      </command:parameter>
+      <command:parameter required="false" position="named" variableLength="false" pipelineInput="false">
+        <maml:name>WhatIf</maml:name>
+        <maml:description>
+          <maml:para>Preview the operation without changing files.</maml:para>
+        </maml:description>
+        <dev:type><maml:name>SwitchParameter</maml:name></dev:type>
+      </command:parameter>
+      <command:parameter required="false" position="named" variableLength="false" pipelineInput="false">
+        <maml:name>Confirm</maml:name>
+        <maml:description>
+          <maml:para>Ask for confirmation before committing changes.</maml:para>
+        </maml:description>
+        <dev:type><maml:name>SwitchParameter</maml:name></dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:examples>
+      <command:example>
+        <maml:title>Example 1</maml:title>
+        <dev:code>Sync-IacAITooling -Path . -MergeMode ReplaceManaged -WhatIf</dev:code>
+      </command:example>
+    </command:examples>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Test-IacAITooling</command:name>
+      <command:verb>Test</command:verb>
+      <command:noun>IacAITooling</command:noun>
+      <maml:description><maml:para>Check managed file integrity and project state.</maml:para></maml:description>
+    </command:details>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Test-IacAITooling</maml:name>
+        <command:parameter required="true" position="0" variableLength="false" pipelineInput="false">
+          <maml:name>Path</maml:name>
+          <command:parameterValue required="true">String</command:parameterValue>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter required="true" position="0" variableLength="false" pipelineInput="false">
+        <maml:name>Path</maml:name>
+        <maml:description>
+          <maml:para>Filesystem path of the project directory.</maml:para>
+        </maml:description>
+        <command:parameterValue required="true">String</command:parameterValue>
+        <dev:type><maml:name>String</maml:name></dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:examples>
+      <command:example>
+        <maml:title>Example 1</maml:title>
+        <dev:code>Test-IacAITooling -Path .</dev:code>
+      </command:example>
+    </command:examples>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Test-IacMcpServer</command:name>
+      <command:verb>Test</command:verb>
+      <command:noun>IacMcpServer</command:noun>
+      <maml:description><maml:para>Validate MCP servers and check the requested identifier.</maml:para></maml:description>
+    </command:details>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Test-IacMcpServer</maml:name>
+        <command:parameter required="false" position="0" variableLength="false" pipelineInput="false">
+          <maml:name>Name</maml:name>
+          <command:parameterValue required="true">String</command:parameterValue>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter required="false" position="0" variableLength="false" pipelineInput="false">
+        <maml:name>Name</maml:name>
+        <maml:description>
+          <maml:para>Catalog identifier of the requested entry.</maml:para>
+        </maml:description>
+        <command:parameterValue required="true">String</command:parameterValue>
+        <dev:type><maml:name>String</maml:name></dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:examples>
+      <command:example>
+        <maml:title>Example 1</maml:title>
+        <dev:code>Test-IacMcpServer -Name github</dev:code>
+      </command:example>
+    </command:examples>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Test-IacSkill</command:name>
+      <command:verb>Test</command:verb>
+      <command:noun>IacSkill</command:noun>
+      <maml:description><maml:para>Validate skills and check the requested identifier.</maml:para></maml:description>
+    </command:details>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Test-IacSkill</maml:name>
+        <command:parameter required="false" position="0" variableLength="false" pipelineInput="false">
+          <maml:name>Name</maml:name>
+          <command:parameterValue required="true">String</command:parameterValue>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter required="false" position="0" variableLength="false" pipelineInput="false">
+        <maml:name>Name</maml:name>
+        <maml:description>
+          <maml:para>Catalog identifier of the requested entry.</maml:para>
+        </maml:description>
+        <command:parameterValue required="true">String</command:parameterValue>
+        <dev:type><maml:name>String</maml:name></dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:examples>
+      <command:example>
+        <maml:title>Example 1</maml:title>
+        <dev:code>Test-IacSkill -Name testing</dev:code>
+      </command:example>
+    </command:examples>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Update-IacAITooling</command:name>
+      <command:verb>Update</command:verb>
+      <command:noun>IacAITooling</command:noun>
+      <maml:description><maml:para>Refresh unchanged managed files and report conflicts.</maml:para></maml:description>
+    </command:details>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Update-IacAITooling</maml:name>
+        <command:parameter required="true" position="0" variableLength="false" pipelineInput="false">
+          <maml:name>Path</maml:name>
+          <command:parameterValue required="true">String</command:parameterValue>
+        </command:parameter>
+        <command:parameter required="false" position="named" variableLength="false" pipelineInput="false">
+          <maml:name>Detect</maml:name>
+        </command:parameter>
+        <command:parameter required="false" position="named" variableLength="false" pipelineInput="false">
+          <maml:name>WhatIf</maml:name>
+        </command:parameter>
+        <command:parameter required="false" position="named" variableLength="false" pipelineInput="false">
+          <maml:name>Confirm</maml:name>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter required="true" position="0" variableLength="false" pipelineInput="false">
+        <maml:name>Path</maml:name>
+        <maml:description>
+          <maml:para>Filesystem path of the project directory.</maml:para>
+        </maml:description>
+        <command:parameterValue required="true">String</command:parameterValue>
+        <dev:type><maml:name>String</maml:name></dev:type>
+      </command:parameter>
+      <command:parameter required="false" position="named" variableLength="false" pipelineInput="false">
+        <maml:name>Detect</maml:name>
+        <maml:description>
+          <maml:para>Include additional technologies identified from project paths.</maml:para>
+        </maml:description>
+        <dev:type><maml:name>SwitchParameter</maml:name></dev:type>
+      </command:parameter>
+      <command:parameter required="false" position="named" variableLength="false" pipelineInput="false">
+        <maml:name>WhatIf</maml:name>
+        <maml:description>
+          <maml:para>Preview the operation without changing files.</maml:para>
+        </maml:description>
+        <dev:type><maml:name>SwitchParameter</maml:name></dev:type>
+      </command:parameter>
+      <command:parameter required="false" position="named" variableLength="false" pipelineInput="false">
+        <maml:name>Confirm</maml:name>
+        <maml:description>
+          <maml:para>Ask for confirmation before committing changes.</maml:para>
+        </maml:description>
+        <dev:type><maml:name>SwitchParameter</maml:name></dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:examples>
+      <command:example>
+        <maml:title>Example 1</maml:title>
+        <dev:code>Update-IacAITooling -Path . -Detect -WhatIf</dev:code>
+      </command:example>
+    </command:examples>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Update-IacSkill</command:name>
+      <command:verb>Update</command:verb>
+      <command:noun>IacSkill</command:noun>
+      <maml:description><maml:para>Refresh selected skills from the installed catalog.</maml:para></maml:description>
+    </command:details>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Update-IacSkill</maml:name>
+        <command:parameter required="true" position="0" variableLength="false" pipelineInput="false">
+          <maml:name>Path</maml:name>
+          <command:parameterValue required="true">String</command:parameterValue>
+        </command:parameter>
+        <command:parameter required="true" position="named" variableLength="true" pipelineInput="false">
+          <maml:name>Name</maml:name>
+          <command:parameterValue required="true">String[]</command:parameterValue>
+        </command:parameter>
+        <command:parameter required="false" position="named" variableLength="false" pipelineInput="false">
+          <maml:name>WhatIf</maml:name>
+        </command:parameter>
+        <command:parameter required="false" position="named" variableLength="false" pipelineInput="false">
+          <maml:name>Confirm</maml:name>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter required="true" position="0" variableLength="false" pipelineInput="false">
+        <maml:name>Path</maml:name>
+        <maml:description>
+          <maml:para>Filesystem path of the project directory.</maml:para>
+        </maml:description>
+        <command:parameterValue required="true">String</command:parameterValue>
+        <dev:type><maml:name>String</maml:name></dev:type>
+      </command:parameter>
+      <command:parameter required="true" position="named" variableLength="true" pipelineInput="false">
+        <maml:name>Name</maml:name>
+        <maml:description>
+          <maml:para>Catalog identifier of the requested entry.</maml:para>
+        </maml:description>
+        <command:parameterValue required="true">String[]</command:parameterValue>
+        <dev:type><maml:name>String[]</maml:name></dev:type>
+      </command:parameter>
+      <command:parameter required="false" position="named" variableLength="false" pipelineInput="false">
+        <maml:name>WhatIf</maml:name>
+        <maml:description>
+          <maml:para>Preview the operation without changing files.</maml:para>
+        </maml:description>
+        <dev:type><maml:name>SwitchParameter</maml:name></dev:type>
+      </command:parameter>
+      <command:parameter required="false" position="named" variableLength="false" pipelineInput="false">
+        <maml:name>Confirm</maml:name>
+        <maml:description>
+          <maml:para>Ask for confirmation before committing changes.</maml:para>
+        </maml:description>
+        <dev:type><maml:name>SwitchParameter</maml:name></dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:examples>
+      <command:example>
+        <maml:title>Example 1</maml:title>
+        <dev:code>Update-IacSkill -Path . -Name testing -WhatIf</dev:code>
+      </command:example>
+    </command:examples>
+  </command:command>
+</helpItems>

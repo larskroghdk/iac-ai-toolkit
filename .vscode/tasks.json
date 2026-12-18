@@ -1,0 +1,42 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "PowerShell: All",
+      "type": "process",
+      "command": "pwsh",
+      "args": [
+        "-NoProfile",
+        "-File",
+        "${workspaceFolder}/Validate.ps1"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "PowerShell: Analysis",
+      "type": "process",
+      "command": "pwsh",
+      "args": [
+        "-NoProfile",
+        "-File",
+        "${workspaceFolder}/Validate.ps1",
+        "-Check",
+        "Analysis"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "PowerShell: Tests",
+      "type": "process",
+      "command": "pwsh",
+      "args": [
+        "-NoProfile",
+        "-File",
+        "${workspaceFolder}/Validate.ps1",
+        "-Check",
+        "Tests"
+      ],
+      "problemMatcher": []
+    }
+  ]
+}

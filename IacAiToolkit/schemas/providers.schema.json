@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "providers"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "providers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "instructions",
+          "skills",
+          "agentSkills"
+        ],
+        "properties": {
+          "name": {
+            "enum": [
+              "GitHubCopilot",
+              "ClaudeCode",
+              "OpenAICodex",
+              "Antigravity"
+            ]
+          },
+          "instructions": {
+            "type": "array",
+            "items": {
+              "enum": [
+                ".github/copilot-instructions.md",
+                "AGENTS.md",
+                "CLAUDE.md"
+              ]
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "skills": {
+            "type": "array",
+            "items": {
+              "enum": [
+                ".agents/skills",
+                ".claude/skills"
+              ]
+            },
+            "minItems": 0,
+            "uniqueItems": true
+          },
+          "agentSkills": {
+            "type": "boolean"
+          }
+        }
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    }
+  }
+}

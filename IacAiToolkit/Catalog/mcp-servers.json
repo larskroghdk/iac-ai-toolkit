@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "servers": [
+    {
+      "name": "microsoft-learn",
+      "displayName": "Microsoft Learn",
+      "purpose": "Official Microsoft platform documentation",
+      "transport": "external",
+      "authentication": "none-or-provider-defined",
+      "writeAccess": false,
+      "providerSupport": ["GitHubCopilot", "ClaudeCode", "OpenAICodex"]
+    },
+    {
+      "name": "context7",
+      "displayName": "Context7",
+      "purpose": "Version-specific library documentation",
+      "transport": "external",
+      "authentication": "provider-secret-or-environment",
+      "writeAccess": false,
+      "providerSupport": ["GitHubCopilot", "ClaudeCode", "OpenAICodex"]
+    },
+    {
+      "name": "github",
+      "displayName": "GitHub",
+      "purpose": "Repository workflows with scoped permissions",
+      "transport": "external",
+      "authentication": "GitHub token",
+      "writeAccess": true,
+      "providerSupport": ["GitHubCopilot", "ClaudeCode", "OpenAICodex"]
+    },
+    {
+      "name": "deepwiki",
+      "displayName": "DeepWiki",
+      "purpose": "Repository research",
+      "transport": "external",
+      "authentication": "provider-secret-or-environment",
+      "writeAccess": false,
+      "providerSupport": ["GitHubCopilot", "ClaudeCode", "OpenAICodex"]
+    },
+    {
+      "name": "exa",
+      "displayName": "Exa",
+      "purpose": "Technical web search",
+      "transport": "external",
+      "authentication": "environment-secret",
+      "writeAccess": false,
+      "providerSupport": ["GitHubCopilot", "ClaudeCode", "OpenAICodex"]
+    },
+    {
+      "name": "firecrawl",
+      "displayName": "Firecrawl",
+      "purpose": "Controlled web retrieval",
+      "transport": "external",
+      "authentication": "environment-secret",
+      "writeAccess": false,
+      "providerSupport": ["GitHubCopilot", "ClaudeCode", "OpenAICodex"]
+    },
+    {
+      "name": "playwright",
+      "displayName": "Playwright",
+      "purpose": "Isolated browser testing",
+      "transport": "local",
+      "authentication": "none",
+      "writeAccess": true,
+      "providerSupport": ["GitHubCopilot", "ClaudeCode", "OpenAICodex"]
+    },
+    {
+      "name": "terraform",
+      "displayName": "Terraform",
+      "purpose": "Terraform and registry operations",
+      "transport": "local-or-external",
+      "authentication": "environment-secret",
+      "writeAccess": true,
+      "providerSupport": ["GitHubCopilot", "ClaudeCode", "OpenAICodex"]
+    },
+    {
+      "name": "azure",
+      "displayName": "Azure",
+      "purpose": "Azure resource discovery and management",
+      "transport": "local-or-external",
+      "authentication": "Azure identity",
+      "writeAccess": true,
+      "providerSupport": ["GitHubCopilot", "ClaudeCode", "OpenAICodex"]
+    }
+  ]
+}

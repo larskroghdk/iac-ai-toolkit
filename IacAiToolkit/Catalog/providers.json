@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "providers": [
+    {
+      "name": "GitHubCopilot",
+      "instructions": [".github/copilot-instructions.md", "AGENTS.md"],
+      "skills": [".agents/skills"],
+      "agentSkills": true
+    },
+    {
+      "name": "ClaudeCode",
+      "instructions": ["CLAUDE.md", "AGENTS.md"],
+      "skills": [".claude/skills"],
+      "agentSkills": true
+    },
+    {
+      "name": "OpenAICodex",
+      "instructions": ["AGENTS.md"],
+      "skills": [".agents/skills"],
+      "agentSkills": true
+    },
+    {
+      "name": "Antigravity",
+      "instructions": ["AGENTS.md"],
+      "skills": [".agents/skills"],
+      "agentSkills": true
+    }
+  ]
+}

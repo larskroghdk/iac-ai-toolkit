@@ -1,0 +1,55 @@
+name: Publish Chocolatey package
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Committed module version
+        required: true
+        type: string
+      publish:
+        description: Push the package from a protected version tag
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    uses: ./.github/workflows/ci.yml
+  release:
+    needs: validate
+    runs-on: windows-latest
+    environment: ${{ inputs.publish && 'chocolatey' || 'package-preview' }}
+    if: ${{ !inputs.publish || (github.ref_protected && github.ref_type == 'tag') }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Prepare verified tools
+        shell: pwsh
+        run: ./.github/scripts/Setup-Ci.ps1
+      - name: Check release metadata and build
+        shell: pwsh
+        env:
+          REQUESTED_VERSION: ${{ inputs.version }}
+          PUSH_PACKAGE: ${{ inputs.publish }}
+        run: |
+          $version = (Import-PowerShellDataFile ./IacAiToolkit/IacAiToolkit.psd1).ModuleVersion
+          if ($env:REQUESTED_VERSION -cnotmatch '^\d+\.\d+\.\d+\z' -or $env:REQUESTED_VERSION -cne $version) {
+            throw 'Invalid release version.'
+          }
+          if ($env:PUSH_PACKAGE -eq 'true' -and $env:GITHUB_REF_NAME -cne "v$version") {
+            throw 'Release tag mismatch.'
+          }
+          $result = ./packaging/chocolatey/build-chocolatey.ps1
+          "PACKAGE=$($result.Package)" | Add-Content -LiteralPath $env:GITHUB_ENV
+      - name: Publish reviewed package
+        if: inputs.publish
+        shell: pwsh
+        env:
+          CHOCOLATEY_API_KEY: ${{ secrets.CHOCOLATEY_API_KEY }}
+        run: |
+          if (!$env:CHOCOLATEY_API_KEY) { throw 'Missing publishing credential.' }
+          & "$env:ChocolateyInstall/choco.exe" push $env:PACKAGE --source https://push.chocolatey.org/ --api-key $env:CHOCOLATEY_API_KEY
+          if ($LASTEXITCODE) { throw 'Publication failed.' }

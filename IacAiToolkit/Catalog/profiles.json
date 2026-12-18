@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "profiles": [
+    {
+      "name": "PowerShell",
+      "stacks": ["PowerShell", "Windows"],
+      "skills": ["powershell-development", "windows-configuration"],
+      "mcp": ["github", "microsoft-learn"]
+    },
+    {
+      "name": "Terraform",
+      "stacks": ["Terraform", "OpenTofu"],
+      "skills": ["terraform-development"],
+      "mcp": ["github", "context7", "terraform"]
+    },
+    {
+      "name": "Packer",
+      "stacks": ["Packer"],
+      "skills": ["packer-development"],
+      "mcp": ["github", "context7"]
+    },
+    {
+      "name": "Azure",
+      "stacks": ["Azure"],
+      "skills": ["azure-automation"],
+      "mcp": ["azure", "microsoft-learn", "github"]
+    },
+    {
+      "name": "AWS",
+      "stacks": ["AWS"],
+      "skills": ["aws-automation"],
+      "mcp": ["github"]
+    },
+    {
+      "name": "GCP",
+      "stacks": ["GCP"],
+      "skills": ["gcp-automation"],
+      "mcp": ["github"]
+    },
+    {
+      "name": "VMware",
+      "stacks": ["VMware", "VMwareCloudDirector", "VMwareCloudFoundation"],
+      "skills": ["vmware-automation"],
+      "mcp": ["github"]
+    },
+    {
+      "name": "ServiceNow",
+      "stacks": ["ServiceNow"],
+      "skills": ["servicenow-integration"],
+      "mcp": ["github"]
+    },
+    {
+      "name": "EnterpriseIaC",
+      "stacks": [
+        "PowerShell",
+        "Terraform",
+        "OpenTofu",
+        "Azure",
+        "AWS",
+        "GCP",
+        "Packer",
+        "Ansible",
+        "GitHubActions"
+      ],
+      "skills": [
+        "project-architecture",
+        "code-review",
+        "security-review",
+        "testing",
+        "documentation"
+      ],
+      "mcp": ["github", "microsoft-learn", "context7", "playwright"]
+    }
+  ]
+}

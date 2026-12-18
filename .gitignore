@@ -1,0 +1,5 @@
+.iac-ai-toolkit
+TestResults/
+*.tmp
+/.iac-ai-toolkit/state.json
+/artifacts/chocolatey/*.nupkg

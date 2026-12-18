@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
+  <metadata>
+    <id>iac-ai-toolkit</id>
+    <version>1.0.0</version>
+    <title>IaC AI Toolkit</title>
+    <authors>larskroghdk</authors>
+    <owners>larskroghdk</owners>
+    <licenseUrl>https://opensource.org/licenses/MIT</licenseUrl>
+    <projectUrl>https://github.com/larskroghdk/iac-ai-toolkit</projectUrl>
+    <projectSourceUrl>https://github.com/larskroghdk/iac-ai-toolkit</projectSourceUrl>
+    <packageSourceUrl>https://github.com/larskroghdk/iac-ai-toolkit</packageSourceUrl>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <description>PowerShell toolkit for initializing and maintaining AI-assisted Infrastructure as
+      Code projects in VS Code.</description>
+    <summary>Initialize, synchronize, test, and maintain AI tooling for Infrastructure as Code
+      repositories.</summary>
+    <releaseNotes>https://github.com/larskroghdk/iac-ai-toolkit/blob/main/CHANGELOG.md</releaseNotes>
+    <copyright>Copyright (c) 2026 larskroghdk</copyright>
+    <tags>iac terraform opentofu packer azure aws gcp powershell vscode copilot claude codex</tags>
+    <dependencies>
+      <dependency id="chocolatey" version="[2.0.0,)" />
+      <dependency id="powershell-core" version="[7.6.0,)" />
+    </dependencies>
+  </metadata>
+  <files>
+    <file src="tools/**" target="tools" />
+  </files>
+</package>
